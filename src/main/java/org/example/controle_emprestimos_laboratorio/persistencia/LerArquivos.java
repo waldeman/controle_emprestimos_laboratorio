@@ -12,7 +12,7 @@ public class LerArquivos {
         try(BufferedReader br = new BufferedReader(new FileReader(caminhoArquivo))) {
             String linha;
             while ((linha = br.readLine()) != null) {
-                if (linha.charAt(0) == '#'){
+                if (linha.charAt(0) == '#' || linha.charAt(0) == ' '){
                     continue;
                 }
                 List<String> linhaSplit = List.of(linha.split(";"));

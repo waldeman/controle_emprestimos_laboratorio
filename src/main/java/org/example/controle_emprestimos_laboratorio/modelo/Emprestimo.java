@@ -33,4 +33,9 @@ public class Emprestimo {
     public Item getItem() {
         return item;
     }
+
+    @Override
+    public String toString() {
+        return this.pessoa.toString() + " - " + this.item.toString() + " - " + this.inicioDoEmprestimo.plusDays(this.item.getPrazo());
+    }
 }
