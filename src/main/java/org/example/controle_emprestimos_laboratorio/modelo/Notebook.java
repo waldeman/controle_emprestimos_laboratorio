@@ -4,7 +4,7 @@ import java.time.LocalDate;
 
 public class Notebook extends Item {
     public Notebook(String patrimonio ,String descricao) {
-        super(descricao, patrimonio, 7);
+        super(patrimonio, descricao, 7);
     }
 
     @Override

@@ -28,65 +28,53 @@ public class GerenciaEmprestimo {
     }
 
 
-    public Emprestimo adicionarEmprestimo(Pessoa pessoa, Item item, LocalDate date) {
+    public String adicionarEmprestimo(Pessoa pessoa, Item item, LocalDate date) {
         Emprestimo emprestimo = new Emprestimo(pessoa, item, date);
         for (Emprestimo emprestimo1: this.emprestimos) {
             if (emprestimo1.getPessoa().getMatricula().equals(emprestimo.getPessoa().getMatricula())
                     && emprestimo1.getItem().getPatrimonio().equals(emprestimo.getItem().getPatrimonio())) {
-                return null;
+                return "Emprestimo já existente";
             }
         }
         emprestimos.add(emprestimo);
 
-        return emprestimo;
+        return "Emprestimo realizado com sucesso!";
+    }
+    public String adicionarEmprestimo(Pessoa pessoa, Item item) {
+        LocalDate date = LocalDate.now();
+        return adicionarEmprestimo(pessoa, item, date);
     }
 
-    public String removerEmprestimo(Emprestimo emprestimo) {
+    public String registrarDevolucao(Item item) {
 
-        for (Emprestimo emprestimo1: emprestimos) {
-            if (emprestimo1.equals(emprestimo)) {
-                emprestimos.remove(emprestimo1);
-                return "Empréstimo removido com sucesso";
+        for (Emprestimo emprestimo: emprestimos) {
+            if (emprestimo.getItem().equals(item)) {
+                double valorMulta = calcularMulta(emprestimo);
+                emprestimos.remove(emprestimo);
+                return "Empréstimo removido com sucesso | Valor multa: " + valorMulta;
             }
         }
         return "Empréstimo não encontrado";
     }
     public double calcularMulta(Emprestimo emprestimo) {
 
-        for (Emprestimo emprestimo1: emprestimos) {
-            if (emprestimo1.equals(emprestimo)) {
-                return emprestimo1.getItem().calcularMulta(emprestimo1.getInicioDoEmprestimo());
+        return emprestimo.getItem().calcularMulta(emprestimo.getInicioDoEmprestimo());
+    }
+    public Emprestimo buscarEmprestimo(Item item) {
+        for (Emprestimo emprestimo: emprestimos) {
+            if (emprestimo.getItem().equals(item)) {
+                return emprestimo;
             }
         }
-        return 0;
+        return null;
     }
 
-    public static void main(String[] args) {
-        InicialiazarItens inicialiazarItens = new InicialiazarItens();
-        InicializarPessoas inicializarPessoas = new InicializarPessoas();
-        List<Item> itens = List.of();
-        List<Pessoa> pessoas = List.of();
-        try {
-           itens = inicialiazarItens.inicializarItens();
-           pessoas = inicializarPessoas.inicializarPessoas();
-        } catch (IOException e) {
-            System.out.println(e.getMessage());
+    @Override
+    public String toString() {
+        String texto = "---------------- Emprestimos Em aberto ---------------- \n";
+        for (Emprestimo emprestimo: this.emprestimos) {
+            texto += emprestimo.toString() + "\n";
         }
-
-        GerenciaEmprestimo gerenciaEmprestimo = new GerenciaEmprestimo();
-        LocalDate date = LocalDate.of(2026, 11, 19);
-        Pessoa pessoa = new Pessoa("Neymar", "1000");
-        Notebook notebook = new Notebook("Path-555", "Acer Aspire 5");
-        KitDeComponentes kitDeComponentes = new KitDeComponentes("path-3333", "CAixa de chaves");
-        Projetor projetor = new Projetor("path-2222", "Projetor da sala 3");
-        List<Emprestimo> emprestimos = new ArrayList<>();
-        emprestimos.add(gerenciaEmprestimo.adicionarEmprestimo(pessoa, kitDeComponentes, date));
-        emprestimos.add(gerenciaEmprestimo.adicionarEmprestimo(pessoa, notebook, date));
-        emprestimos.add(gerenciaEmprestimo.adicionarEmprestimo(pessoa, projetor, date));
-        for (Emprestimo emprestimo1: emprestimos) {
-            System.out.println(gerenciaEmprestimo.calcularMulta(emprestimo1));
-        }
-
-
+        return texto;
     }
 }

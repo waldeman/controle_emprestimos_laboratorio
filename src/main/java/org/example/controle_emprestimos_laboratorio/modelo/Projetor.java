@@ -5,7 +5,7 @@ import java.time.LocalDate;
 public class Projetor extends Item {
     public Projetor(String patrimonio, String descricao) {
 
-        super(descricao , patrimonio, 2);
+        super(patrimonio , descricao, 2);
     }
 
     @Override

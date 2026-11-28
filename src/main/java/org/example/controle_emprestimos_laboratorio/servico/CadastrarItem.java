@@ -8,7 +8,7 @@ import org.example.controle_emprestimos_laboratorio.persistencia.Salvar;
 import java.io.IOException;
 
 public class CadastrarItem {
-    public void cadastrarItemNoArquivo(Item item) throws IOException {
+    public static void cadastrarItemNoArquivo(Item item) throws IOException {
         String tipo;
         if (item instanceof Notebook) {
             tipo = "Notebook";
