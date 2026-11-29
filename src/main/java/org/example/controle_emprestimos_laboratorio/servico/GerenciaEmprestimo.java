@@ -2,7 +2,7 @@ package org.example.controle_emprestimos_laboratorio.servico;
 
 import org.example.controle_emprestimos_laboratorio.modelo.*;
 
-import java.io.IOException;
+
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -12,7 +12,7 @@ public class GerenciaEmprestimo {
     private List<Emprestimo> emprestimos;
 
     public GerenciaEmprestimo() {
-        this.emprestimos = new ArrayList<Emprestimo>();
+        this.emprestimos = new ArrayList<>();
     }
 
     public GerenciaEmprestimo(List<Emprestimo> emprestimos) {
@@ -22,11 +22,6 @@ public class GerenciaEmprestimo {
     public GerenciaEmprestimo(Emprestimo... emprestimos) {
         this.emprestimos = Arrays.asList(emprestimos);
     }
-
-    public List<Emprestimo> getEmprestimo(){
-        return this.emprestimos;
-    }
-
 
     public String adicionarEmprestimo(Pessoa pessoa, Item item, LocalDate date) {
         Emprestimo emprestimo = new Emprestimo(pessoa, item, date);
@@ -68,6 +63,13 @@ public class GerenciaEmprestimo {
         }
         return null;
     }
+    public double calcularValorMultaTotal(){
+        double valorTotal = 0;
+        for (Emprestimo emprestimo: emprestimos) {
+            valorTotal += emprestimo.getItem().calcularMulta(emprestimo.getInicioDoEmprestimo());
+        }
+        return valorTotal;
+    }
 
     @Override
     public String toString() {
@@ -75,6 +77,7 @@ public class GerenciaEmprestimo {
         for (Emprestimo emprestimo: this.emprestimos) {
             texto += emprestimo.toString() + "\n";
         }
+        texto += "Valor Total das Multas: " + calcularValorMultaTotal() + "\n";
         return texto;
     }
 }

@@ -35,34 +35,21 @@ public class Main {
         System.out.println(listarPessoas);
         LocalDate localDate = LocalDate.of(2026, 11, 10);
 
-        //Emprestimo correto
         try{
+            //Emprestimo correto
+
             System.out.println(gerenciaEmprestimo.adicionarEmprestimo(listarPessoas.buscarPessoa(6),
                     listarItens.bucarItem(2), localDate));
-        }catch (IllegalArgumentException e){
-            System.out.println(e.getMessage());
-        }
-        //Emprestimo Repetido
-
-        try {
-            System.out.println(gerenciaEmprestimo.adicionarEmprestimo(listarPessoas.buscarPessoa(6),
-                    listarItens.bucarItem(2), localDate));
-        }catch (IllegalArgumentException e){
-            System.out.println(e.getMessage());
-
-        }
-        //Emprestimo correto
-
-        try {
             System.out.println(gerenciaEmprestimo.adicionarEmprestimo(listarPessoas.buscarPessoa(4),
                     listarItens.bucarItem(0), localDate));
-        }catch (IllegalArgumentException e){
-            System.out.println(e.getMessage());
-        }
-        System.out.println(gerenciaEmprestimo);
-        //Registra devolução
-        try {
+            System.out.println(gerenciaEmprestimo.adicionarEmprestimo(listarPessoas.buscarPessoa(3),
+                    listarItens.bucarItem(4), localDate));
+                //Emprestimo Repetido
+            System.out.println(gerenciaEmprestimo.adicionarEmprestimo(listarPessoas.buscarPessoa(6),
+                    listarItens.bucarItem(2), localDate));
+
             System.out.println(gerenciaEmprestimo.registrarDevolucao(listarItens.bucarItem(2)));
+
         }catch (IllegalArgumentException e){
             System.out.println(e.getMessage());
         }
