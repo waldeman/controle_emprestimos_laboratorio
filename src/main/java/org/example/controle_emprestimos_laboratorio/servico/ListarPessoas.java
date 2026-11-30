@@ -20,10 +20,11 @@ public class ListarPessoas {
         return texto;
     }
     public Pessoa buscarPessoa(int id) {
-        if (id < 0 || id >= this.pessoas.size()) {
-            throw new IllegalArgumentException("Pessoa não encontrada!");
+        for (Pessoa pessoa:this.pessoas) {
+            if (pessoa.getIdPessoa() == id) {
+                return pessoa;
+            }
         }
-
-        return this.pessoas.get(id);
+        throw new IllegalArgumentException("Id não encontrado");
     }
 }

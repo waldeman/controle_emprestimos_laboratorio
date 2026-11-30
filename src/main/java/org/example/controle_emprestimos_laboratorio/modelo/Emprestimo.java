@@ -36,6 +36,14 @@ public class Emprestimo {
 
     @Override
     public String toString() {
-        return this.pessoa.toString() + " - " + this.item.toString() + " - " + this.inicioDoEmprestimo.plusDays(this.item.getPrazo());
+        String tipo = "";
+        if (item instanceof Notebook) {
+            tipo = "Notebook";
+        } else if (item instanceof Projetor) {
+            tipo = "Projetor";
+        } else {
+            tipo = "Kit de componentes";
+        }
+        return this.pessoa.toString() + " - " + "[" + this.getItem().getIdItem() + "] - " + tipo + " | " + this.getItem().getPatrimonio() + " | " + this.getItem().getDescricao() + " - " + this.inicioDoEmprestimo.plusDays(this.item.getPrazo());
     }
 }
