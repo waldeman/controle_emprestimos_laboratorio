@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class InicializarPessoas {
-    public List<Pessoa> inicializarPessoas() throws IOException {
+    public List<Pessoa> inicializar() throws IOException {
         List<Pessoa> pessoas = new ArrayList<>();
         List<List<String>> matriz = LerArquivos.transformarArquivoEmMatriz("dados/pessoas.csv");
         for (List<String> linha : matriz){

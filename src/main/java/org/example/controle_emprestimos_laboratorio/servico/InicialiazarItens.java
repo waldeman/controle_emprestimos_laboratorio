@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class InicialiazarItens {
-    public List<Item> inicializarItens() throws IOException {
+    public List<Item> inicializar() throws IOException {
         List<Item> itens = new ArrayList<>();
         List<List<String>> matriz = LerArquivos.transformarArquivoEmMatriz("dados/acervo.csv");
         for (List<String> linha : matriz) {

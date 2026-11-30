@@ -24,8 +24,8 @@ public class Main {
         }
 
         try {
-            listarItens = new ListarItens(inicialiazarItens.inicializarItens());
-            listarPessoas = new ListarPessoas(inicializarPessoas.inicializarPessoas());
+            listarItens = new ListarItens(inicialiazarItens.inicializar());
+            listarPessoas = new ListarPessoas(inicializarPessoas.inicializar());
         } catch (IOException e) {
             System.out.println(e.getMessage());
         }
@@ -37,26 +37,18 @@ public class Main {
 
         try{
             //Emprestimo correto
+            System.out.println(gerenciaEmprestimo.adicionarEmprestimo(listarPessoas.buscarPessoa(7), listarItens.bucarItem(6), localDate));
+            System.out.println(gerenciaEmprestimo.adicionarEmprestimo(listarPessoas.buscarPessoa(4), listarItens.bucarItem(8), localDate));
+            //Emprestimo com item repetido
+            System.out.println(gerenciaEmprestimo.adicionarEmprestimo(listarPessoas.buscarPessoa(4), listarItens.bucarItem(6), localDate));
 
-            System.out.println(gerenciaEmprestimo.adicionarEmprestimo(listarPessoas.buscarPessoa(6),
-                    listarItens.bucarItem(2), localDate));
-            System.out.println(gerenciaEmprestimo.adicionarEmprestimo(listarPessoas.buscarPessoa(4),
-                    listarItens.bucarItem(0), localDate));
-            System.out.println(gerenciaEmprestimo.adicionarEmprestimo(listarPessoas.buscarPessoa(3),
-                    listarItens.bucarItem(4), localDate));
-                //Emprestimo Repetido
-            System.out.println(gerenciaEmprestimo.adicionarEmprestimo(listarPessoas.buscarPessoa(6),
-                    listarItens.bucarItem(2), localDate));
-
-            System.out.println(gerenciaEmprestimo.registrarDevolucao(listarItens.bucarItem(2)));
+            System.out.println(gerenciaEmprestimo.registrarDevolucao(listarItens.bucarItem(8)));
+            System.out.println(gerenciaEmprestimo.registrarDevolucao(listarItens.bucarItem(8)));
 
         }catch (IllegalArgumentException e){
             System.out.println(e.getMessage());
         }
         System.out.println(gerenciaEmprestimo);
-
-
-
 
     }
 
