@@ -15,14 +15,6 @@ public class GerenciaEmprestimo {
         this.emprestimos = new ArrayList<>();
     }
 
-    public GerenciaEmprestimo(List<Emprestimo> emprestimos) {
-        this.emprestimos = emprestimos;
-    }
-
-    public GerenciaEmprestimo(Emprestimo... emprestimos) {
-        this.emprestimos = Arrays.asList(emprestimos);
-    }
-
     public String adicionarEmprestimo(Pessoa pessoa, Item item, LocalDate date) {
         Emprestimo emprestimo = new Emprestimo(pessoa, item, date);
         for (Emprestimo emprestimo1: this.emprestimos) {
@@ -73,10 +65,14 @@ public class GerenciaEmprestimo {
     @Override
     public String toString() {
         String texto = "---------------- Emprestimos Em aberto ---------------- \n";
-        for (Emprestimo emprestimo: this.emprestimos) {
-            texto += emprestimo.toString() + "\n";
+        if (emprestimos.isEmpty()) {
+            texto += "Nenhum empréstimo em aberto.";
+        } else {
+            for (Emprestimo emprestimo : this.emprestimos) {
+                texto += emprestimo.toString() + "\n";
+            }
+            texto += "Valor Total das Multas: " + calcularValorMultaTotal() + "\n";
         }
-        texto += "Valor Total das Multas: " + calcularValorMultaTotal() + "\n";
         return texto;
     }
 }
