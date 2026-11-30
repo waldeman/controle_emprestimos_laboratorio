@@ -4,6 +4,8 @@ public abstract class Item implements Mutavel{
     private String descricao;
     private String patrimonio;
     private int prazo;
+    private static int idItemAtual = 0;
+    private int idItem;
 
 
     public Item(String patrimonio, String descricao, int prazo) {
@@ -11,11 +13,12 @@ public abstract class Item implements Mutavel{
         this.patrimonio = patrimonio;
 
         this.prazo = prazo;
+        this.idItem = ++idItemAtual;
     }
 
     @Override
     public String toString() {
-        return this.patrimonio + " | " + this.descricao;
+        return "[" + this.idItem + "] - " + this.patrimonio + " | " + this.descricao;
     }
 
     public int getPrazo() {
@@ -29,5 +32,7 @@ public abstract class Item implements Mutavel{
     public String getPatrimonio() {
         return patrimonio;
     }
+
+    public int getIdItem() { return idItem; }
 
 }

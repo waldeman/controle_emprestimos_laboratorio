@@ -26,9 +26,8 @@ public class GerenciaEmprestimo {
     public String adicionarEmprestimo(Pessoa pessoa, Item item, LocalDate date) {
         Emprestimo emprestimo = new Emprestimo(pessoa, item, date);
         for (Emprestimo emprestimo1: this.emprestimos) {
-            if (emprestimo1.getPessoa().getMatricula().equals(emprestimo.getPessoa().getMatricula())
-                    && emprestimo1.getItem().getPatrimonio().equals(emprestimo.getItem().getPatrimonio())) {
-                return "Emprestimo já existente";
+            if (emprestimo1.getItem().getIdItem() == emprestimo.getItem().getIdItem()) {
+                return "Item já emprestado";
             }
         }
         emprestimos.add(emprestimo);
