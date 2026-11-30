@@ -60,7 +60,7 @@ public class GerenciaEmprestimo {
                 return emprestimo;
             }
         }
-        return null;
+        throw new IllegalArgumentException("Empréstimo não encontrado.");
     }
     public double calcularValorMultaTotal(){
         double valorTotal = 0;

@@ -42,6 +42,10 @@ public class Main {
             //Emprestimo com item repetido
             System.out.println(gerenciaEmprestimo.adicionarEmprestimo(listarPessoas.buscarPessoa(4), listarItens.bucarItem(6), localDate));
 
+            System.out.println(gerenciaEmprestimo.adicionarEmprestimo(listarPessoas.buscarPessoa(2), listarItens.bucarItem(9)));
+
+            System.out.println(gerenciaEmprestimo.buscarEmprestimo(listarItens.bucarItem(10)));
+
             System.out.println(gerenciaEmprestimo.registrarDevolucao(listarItens.bucarItem(8)));
             System.out.println(gerenciaEmprestimo.registrarDevolucao(listarItens.bucarItem(8)));
 
