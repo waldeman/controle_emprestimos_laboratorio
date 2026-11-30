@@ -21,11 +21,6 @@ public class Emprestimo {
         return inicioDoEmprestimo;
     }
 
-    public void setDiasEmprestado(LocalDate inicioDoEmprestimo) {
-
-        this.inicioDoEmprestimo = inicioDoEmprestimo;
-    }
-
     public Pessoa getPessoa() {
         return pessoa;
     }

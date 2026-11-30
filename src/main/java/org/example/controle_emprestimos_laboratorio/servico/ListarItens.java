@@ -36,6 +36,6 @@ public class ListarItens {
                 return item;
             }
         }
-        throw new IllegalArgumentException("Id não existente.");
+        throw new IllegalArgumentException("Id não encontrado.");
     }
 }
