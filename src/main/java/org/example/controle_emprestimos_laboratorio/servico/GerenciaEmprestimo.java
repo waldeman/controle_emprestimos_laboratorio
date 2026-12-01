@@ -5,7 +5,6 @@ import org.example.controle_emprestimos_laboratorio.modelo.*;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 public class GerenciaEmprestimo {
@@ -46,13 +45,13 @@ public class GerenciaEmprestimo {
 
         return emprestimo.getItem().calcularMulta(emprestimo.getInicioDoEmprestimo());
     }
-    
+
     public double calcularValorMultaTotal(){
         double valorTotal = 0;
-        Mutavel mutavel;
+        Multavel multavel;
         for (Emprestimo emprestimo : emprestimos) {
-            mutavel = emprestimo.getItem();
-            valorTotal += mutavel.calcularMulta(emprestimo.getInicioDoEmprestimo());
+            multavel = emprestimo.getItem();
+            valorTotal += multavel.calcularMulta(emprestimo.getInicioDoEmprestimo());
         }
         return valorTotal;
     }

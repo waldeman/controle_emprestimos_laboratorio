@@ -10,6 +10,7 @@ public class Emprestimo {
     public Emprestimo(Pessoa pessoa, Item item) {
         this.pessoa = pessoa;
         this.item = item;
+
     }
 
     public Emprestimo (Pessoa pessoa, Item item,  LocalDate inicioDoEmprestimo) {

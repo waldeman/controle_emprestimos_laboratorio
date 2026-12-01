@@ -1,6 +1,6 @@
 package org.example.controle_emprestimos_laboratorio.modelo;
 
-public abstract class Item implements Mutavel{
+public abstract class Item implements Multavel {
     private String descricao;
     private String patrimonio;
     private int prazo;

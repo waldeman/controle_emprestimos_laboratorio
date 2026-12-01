@@ -21,20 +21,21 @@ public class Main {
         }catch (IOException e){
             System.out.println(e.getMessage());
         }
-        LocalDate dataLocal = LocalDate.of(2026, 11, 20);
         System.out.println(listarPessoas);
         System.out.println(listarItens);
-        try {
-            System.out.println(gerenciaEmprestimo.adicionarEmprestimo(
-                    listarPessoas.buscarPessoa(7), listarItens.bucarItem(3), dataLocal));
-            System.out.println(gerenciaEmprestimo.adicionarEmprestimo(
-                    listarPessoas.buscarPessoa(7), listarItens.bucarItem(5), dataLocal));
-        }catch (IllegalArgumentException e){
-            System.out.println(e.getMessage());
-        }
-
-        System.out.println(gerenciaEmprestimo);
-        System.out.println(gerenciaEmprestimo.registrarDevolucao(listarItens.bucarItem(5)));
-        System.out.println(gerenciaEmprestimo);
+//        try {
+//            System.out.println(gerenciaEmprestimo.adicionarEmprestimo(
+//                    listarPessoas.buscarPessoa(6), listarItens.bucarItem(4)));
+//        }catch (IllegalArgumentException e){
+//            System.out.println(e.getMessage());
+//        }
+//        System.out.println(gerenciaEmprestimo);
+//        try {
+//            System.out.println(gerenciaEmprestimo.registrarDevolucao(listarItens.bucarItem(4)));
+//
+//        }catch (IllegalArgumentException e){
+//            System.out.println(e.getMessage());
+//        }
+//        System.out.println(gerenciaEmprestimo);
     }
 }
