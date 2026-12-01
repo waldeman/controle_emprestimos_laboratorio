@@ -18,7 +18,7 @@ public class GerenciaEmprestimo {
         Emprestimo emprestimo = new Emprestimo(pessoa, item, date);
         for (Emprestimo emprestimo1: this.emprestimos) {
             if (emprestimo1.getItem().getIdItem() == emprestimo.getItem().getIdItem()) {
-                return "Item já emprestado";
+                return "Item já emprestado!";
             }
         }
         emprestimos.add(emprestimo);
@@ -58,7 +58,7 @@ public class GerenciaEmprestimo {
 
     @Override
     public String toString() {
-        String texto = "---------------- Emprestimos Em aberto ---------------- \n";
+        String texto = "---------------- Emprestimos Em Aberto ---------------- \n";
         if (emprestimos.isEmpty()) {
             texto += "Nenhum empréstimo em aberto.";
         } else {

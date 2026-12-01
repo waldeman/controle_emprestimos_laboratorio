@@ -23,19 +23,23 @@ public class Main {
         }
         System.out.println(listarPessoas);
         System.out.println(listarItens);
-//        try {
-//            System.out.println(gerenciaEmprestimo.adicionarEmprestimo(
-//                    listarPessoas.buscarPessoa(6), listarItens.bucarItem(4)));
-//        }catch (IllegalArgumentException e){
-//            System.out.println(e.getMessage());
-//        }
-//        System.out.println(gerenciaEmprestimo);
-//        try {
-//            System.out.println(gerenciaEmprestimo.registrarDevolucao(listarItens.bucarItem(4)));
-//
-//        }catch (IllegalArgumentException e){
-//            System.out.println(e.getMessage());
-//        }
-//        System.out.println(gerenciaEmprestimo);
+        try {
+            System.out.println(gerenciaEmprestimo.adicionarEmprestimo(
+                    listarPessoas.buscarPessoa(6), listarItens.bucarItem(4)));
+            System.out.println(gerenciaEmprestimo);
+            System.out.println(gerenciaEmprestimo.adicionarEmprestimo(
+                    listarPessoas.buscarPessoa(6), listarItens.bucarItem(4)));
+
+        }catch (IllegalArgumentException e){
+            System.out.println(e.getMessage());
+        }
+        System.out.println(gerenciaEmprestimo);
+        try {
+            System.out.println(gerenciaEmprestimo.registrarDevolucao(listarItens.bucarItem(4)));
+
+        }catch (IllegalArgumentException e){
+            System.out.println(e.getMessage());
+        }
+        System.out.println(gerenciaEmprestimo);
     }
 }
