@@ -6,7 +6,6 @@ import org.example.controle_emprestimos_laboratorio.servico.*;
 
 import java.io.IOException;
 import java.time.LocalDate;
-import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
@@ -15,45 +14,20 @@ public class Main {
         GerenciaEmprestimo gerenciaEmprestimo = new GerenciaEmprestimo();
         ListarItens listarItens = null;
         ListarPessoas listarPessoas = null;
-        try {
-            CadastrarItem.cadastrarItemNoArquivo(new Projetor("path-2003", "Projetor Secreto"));
-            CadastrarItem.cadastrarItemNoArquivo(new Notebook("path-2004", "Positivo"));
-            CadastrarItem.cadastrarItemNoArquivo(new Projetor("path-2005", "Caixa de Ferramentas"));
+        try{
+            listarPessoas = new ListarPessoas(inicializarPessoas.inicializar());
+            listarItens = new ListarItens(inicialiazarItens.inicializar());
         }catch (IOException e){
             System.out.println(e.getMessage());
         }
-
-        try {
-            listarItens = new ListarItens(inicialiazarItens.inicializar());
-            listarPessoas = new ListarPessoas(inicializarPessoas.inicializar());
-        } catch (IOException e) {
-            System.out.println(e.getMessage());
-        }
-
-
-        System.out.println(listarItens);
+        LocalDate dataLocal = LocalDate.of(2026, 11, 20);
         System.out.println(listarPessoas);
-        LocalDate localDate = LocalDate.of(2026, 11, 10);
+        System.out.println(listarItens);
+        System.out.println(gerenciaEmprestimo.adicionarEmprestimo(
+                listarPessoas.buscarPessoa(2), listarItens.bucarItem(1), dataLocal));
+        System.out.println(gerenciaEmprestimo.adicionarEmprestimo(
+                listarPessoas.buscarPessoa(3), listarItens.bucarItem(5), dataLocal));
 
-        try{
-            //Emprestimo correto
-            System.out.println(gerenciaEmprestimo.adicionarEmprestimo(listarPessoas.buscarPessoa(7), listarItens.bucarItem(6), localDate));
-            System.out.println(gerenciaEmprestimo.adicionarEmprestimo(listarPessoas.buscarPessoa(4), listarItens.bucarItem(8), localDate));
-            //Emprestimo com item repetido
-            System.out.println(gerenciaEmprestimo.adicionarEmprestimo(listarPessoas.buscarPessoa(4), listarItens.bucarItem(6), localDate));
-
-            System.out.println(gerenciaEmprestimo.adicionarEmprestimo(listarPessoas.buscarPessoa(2), listarItens.bucarItem(9)));
-
-            System.out.println(gerenciaEmprestimo.buscarEmprestimo(listarItens.bucarItem(10)));
-
-            System.out.println(gerenciaEmprestimo.registrarDevolucao(listarItens.bucarItem(8)));
-            System.out.println(gerenciaEmprestimo.registrarDevolucao(listarItens.bucarItem(8)));
-
-        }catch (IllegalArgumentException e){
-            System.out.println(e.getMessage());
-        }
         System.out.println(gerenciaEmprestimo);
-
     }
-
 }

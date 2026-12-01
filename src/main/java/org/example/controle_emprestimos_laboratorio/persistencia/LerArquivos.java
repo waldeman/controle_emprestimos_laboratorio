@@ -16,13 +16,10 @@ public class LerArquivos {
                     continue;
                 }
                 List<String> linhaSplit = List.of(linha.split(";"));
-                if (linhaSplit.size() != 2){
-                    throw new IOException("Linha Inválida!");
-                }
                 matrizAcervo.add(linhaSplit);
             }
         }catch (IOException e){
-            throw new IOException("Não foi possível acessar o arquivo");
+            throw new IOException("Não foi possível acessar o arquivo!");
         }
         return matrizAcervo;
 

@@ -56,8 +56,10 @@ public class GerenciaEmprestimo {
     }
     public double calcularValorMultaTotal(){
         double valorTotal = 0;
-        for (Emprestimo emprestimo: emprestimos) {
-            valorTotal += emprestimo.getItem().calcularMulta(emprestimo.getInicioDoEmprestimo());
+        Mutavel mutavel;
+        for (Emprestimo emprestimo : emprestimos) {
+            mutavel = emprestimo.getItem();
+            valorTotal += mutavel.calcularMulta(emprestimo.getInicioDoEmprestimo());
         }
         return valorTotal;
     }

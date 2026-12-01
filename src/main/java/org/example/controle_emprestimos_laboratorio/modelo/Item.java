@@ -7,7 +7,6 @@ public abstract class Item implements Mutavel{
     private static int idItemAtual = 0;
     private int idItem;
 
-
     public Item(String patrimonio, String descricao, int prazo) {
         this.descricao = descricao;
         this.patrimonio = patrimonio;
