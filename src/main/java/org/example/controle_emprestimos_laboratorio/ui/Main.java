@@ -14,6 +14,7 @@ public class Main {
         GerenciaEmprestimo gerenciaEmprestimo = new GerenciaEmprestimo();
         ListarItens listarItens = null;
         ListarPessoas listarPessoas = null;
+
         try{
             listarPessoas = new ListarPessoas(inicializarPessoas.inicializar());
             listarItens = new ListarItens(inicialiazarItens.inicializar());
@@ -23,11 +24,17 @@ public class Main {
         LocalDate dataLocal = LocalDate.of(2026, 11, 20);
         System.out.println(listarPessoas);
         System.out.println(listarItens);
-        System.out.println(gerenciaEmprestimo.adicionarEmprestimo(
-                listarPessoas.buscarPessoa(2), listarItens.bucarItem(1), dataLocal));
-        System.out.println(gerenciaEmprestimo.adicionarEmprestimo(
-                listarPessoas.buscarPessoa(3), listarItens.bucarItem(5), dataLocal));
+        try {
+            System.out.println(gerenciaEmprestimo.adicionarEmprestimo(
+                    listarPessoas.buscarPessoa(7), listarItens.bucarItem(3), dataLocal));
+            System.out.println(gerenciaEmprestimo.adicionarEmprestimo(
+                    listarPessoas.buscarPessoa(7), listarItens.bucarItem(5), dataLocal));
+        }catch (IllegalArgumentException e){
+            System.out.println(e.getMessage());
+        }
 
+        System.out.println(gerenciaEmprestimo);
+        System.out.println(gerenciaEmprestimo.registrarDevolucao(listarItens.bucarItem(5)));
         System.out.println(gerenciaEmprestimo);
     }
 }

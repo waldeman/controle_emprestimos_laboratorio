@@ -46,14 +46,7 @@ public class GerenciaEmprestimo {
 
         return emprestimo.getItem().calcularMulta(emprestimo.getInicioDoEmprestimo());
     }
-    public Emprestimo buscarEmprestimo(Item item) {
-        for (Emprestimo emprestimo: emprestimos) {
-            if (emprestimo.getItem().equals(item)) {
-                return emprestimo;
-            }
-        }
-        throw new IllegalArgumentException("Empréstimo não encontrado.");
-    }
+    
     public double calcularValorMultaTotal(){
         double valorTotal = 0;
         Mutavel mutavel;
