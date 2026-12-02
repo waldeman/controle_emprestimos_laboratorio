@@ -6,7 +6,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox alignment="CENTER" maxWidth="1.7976931348623157E308" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controle_emprestimos_laboratorio.ui.ControllerJanelaPrincipal">
+<VBox alignment="CENTER" maxWidth="1.7976931348623157E308" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controle_emprestimos_laboratorio.ui.Controller">
    <children>
       <VBox maxHeight="800.0" maxWidth="800.0" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="600.0" spacing="20.0">
          <children>
@@ -21,9 +21,9 @@
             <ScrollPane fx:id="scrollPaneEmprestimos" maxHeight="400.0" prefHeight="400.0" prefWidth="600.0" />
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
                <children>
-                  <Button mnemonicParsing="false" text="Cadastrar Item" />
+                  <Button mnemonicParsing="false" text="Cadastrar Item" onAction="#cadastrarItem" />
                   <Button mnemonicParsing="false" onAction="#novoEmprestimo" text="Novo Emprestimo" />
-                  <Button mnemonicParsing="false" text="Registrar Devolução" />
+                  <Button mnemonicParsing="false" text="Registrar Devolução" onAction="#registraDevolucao" />
                   <Button mnemonicParsing="false" text="Exportar Relatório" />
                </children>
             </HBox>

@@ -1,0 +1,92 @@
+package org.example.controle_emprestimos_laboratorio.ui;
+
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import javafx.scene.control.ScrollPane;
+import javafx.stage.Stage;
+import org.example.controle_emprestimos_laboratorio.servico.*;
+
+import java.io.IOException;
+
+public class Controller {
+    private ListarItens listarItens;
+    private ListarPessoas listarPessoas;
+    private GerenciaEmprestimo gerenciaEmprestimo;
+    private InicialiazarItens inicialiazarItens;
+    private InicializarPessoas inicializarPessoas;
+    private InicializarEmprestimos inicializarEmprestimos;
+    Stage stage;
+    @FXML
+    ScrollPane scrollPaneItens;
+    @FXML
+    ScrollPane scrollPaneEmprestimos;
+
+    public Controller() {
+        this.inicializarPessoas = new InicializarPessoas();
+        this.inicialiazarItens = new InicialiazarItens();
+        this.inicializarEmprestimos = new InicializarEmprestimos();
+        try {
+            this.listarItens = new ListarItens(inicialiazarItens.inicializar());
+            this.listarPessoas = new ListarPessoas(inicializarPessoas.inicializar());
+            this.gerenciaEmprestimo = new GerenciaEmprestimo(inicializarEmprestimos.inicializar());
+        } catch (IOException e) {
+            System.out.println("Erro ao inicializar");
+        }
+    }
+
+    @FXML
+    public void initialize() {
+        AdicionaItemNoScrollPane adicionaItemNoScrollPane = new AdicionaItemNoScrollPane(listarItens, scrollPaneItens);
+        AdicionarEmprestimoNoScrollPane adicionarEmprestimoNoScrollPane = new AdicionarEmprestimoNoScrollPane(scrollPaneEmprestimos, gerenciaEmprestimo.getEmprestimos());
+        adicionaItemNoScrollPane.adicionarItens();
+        adicionarEmprestimoNoScrollPane.adicionarEmprestimo();
+    }
+    @FXML
+    public void cadastrarItem(ActionEvent event) {
+        stage = new Stage();
+        FXMLLoader fxmlLoader = new FXMLLoader(Application.class.getResource("/org/example/controle_emprestimos_laboratorio/cadastrar-item.fxml"));
+        Scene scene = null;
+        try {
+            scene = new Scene(fxmlLoader.load(), 600, 400);
+        } catch (IOException e) {
+            System.out.println(e.getMessage());
+        }
+        stage.setTitle("Cadastrar Item");
+        stage.setResizable(false);
+        stage.setScene(scene);
+        stage.show();
+    }
+    @FXML
+    public void novoEmprestimo(ActionEvent event) {
+        stage = new Stage();
+        FXMLLoader fxmlLoader = new FXMLLoader(Application.class.getResource("/org/example/controle_emprestimos_laboratorio/realizar-emprestimo.fxml"));
+        Scene scene = null;
+        try {
+            scene = new Scene(fxmlLoader.load(), 600, 400);
+        } catch (IOException e) {
+            System.out.println(e.getMessage());
+        }
+
+        stage.setTitle("Realizar Emprestimo");
+        stage.setResizable(false);
+        stage.setScene(scene);
+        stage.show();
+    }
+    @FXML
+    public void registraDevolucao(ActionEvent event) {
+        stage = new Stage();
+        FXMLLoader fxmlLoader = new FXMLLoader(Application.class.getResource("/org/example/controle_emprestimos_laboratorio/registrar-devolucao.fxml"));
+        Scene scene = null;
+        try {
+            scene = new Scene(fxmlLoader.load(), 600, 400);
+        } catch (IOException e) {
+            System.out.println(e.getMessage());
+        }
+        stage.setTitle("Registrar Devolução");
+        stage.setResizable(false);
+        stage.setScene(scene);
+        stage.show();
+    }
+}
