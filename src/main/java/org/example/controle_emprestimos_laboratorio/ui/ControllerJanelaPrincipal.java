@@ -1,5 +1,6 @@
 package org.example.controle_emprestimos_laboratorio.ui;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.ScrollPane;
 import org.example.controle_emprestimos_laboratorio.servico.InicialiazarItens;
@@ -31,5 +32,9 @@ public class ControllerJanelaPrincipal {
     @FXML
     public void initialize() {
         AdicionaItemNoScrollPane adicionaItemNoScrollPane = new AdicionaItemNoScrollPane(listarItens, scrollPaneItens);
+    }
+    @FXML
+    public void novoEmprestimo(ActionEvent event){
+        System.out.println("a");
     }
 }

@@ -25,7 +25,5 @@ public class AdicionaItemNoScrollPane {
             vBoxConteudo.getChildren().add(new Label(item.toString()));
         }
         scrollPane.setContent(vBoxConteudo);
-
-
     }
 }
