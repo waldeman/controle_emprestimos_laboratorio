@@ -15,6 +15,9 @@ public class GerenciaEmprestimo {
     }
 
     public String adicionarEmprestimo(Pessoa pessoa, Item item, LocalDate date) {
+        if (pessoa == null || item == null || date==null) {
+            return "Nenhum do parâmetros pode ser nulo!";
+        }
         Emprestimo emprestimo = new Emprestimo(pessoa, item, date);
         for (Emprestimo emprestimo1: this.emprestimos) {
             if (emprestimo1.getItem().getIdItem() == emprestimo.getItem().getIdItem()) {

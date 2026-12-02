@@ -1,11 +1,8 @@
 package org.example.controle_emprestimos_laboratorio.ui;
 
-import org.example.controle_emprestimos_laboratorio.modelo.Notebook;
-import org.example.controle_emprestimos_laboratorio.modelo.Projetor;
 import org.example.controle_emprestimos_laboratorio.servico.*;
 
 import java.io.IOException;
-import java.time.LocalDate;
 
 public class Main {
     public static void main(String[] args) {
