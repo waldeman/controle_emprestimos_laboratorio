@@ -22,4 +22,8 @@ public class Pessoa {
     }
 
     public int getIdPessoa() { return this.idPessoa; }
+
+    public String getNome() {
+        return nome;
+    }
 }

@@ -19,6 +19,6 @@ public class CadastrarItem {
         }
         String patrimonio = item.getPatrimonio();
         String descricao = item.getDescricao();
-        Salvar.salvar(tipo, patrimonio, descricao, "dados/acervo.csv");
+        Salvar.salvarItem(tipo, patrimonio, descricao, "dados/acervo.csv");
     }
 }

@@ -14,6 +14,10 @@ public class GerenciaEmprestimo {
         this.emprestimos = new ArrayList<>();
     }
 
+    public GerenciaEmprestimo(List<Emprestimo> emprestimos) {
+        this.emprestimos = emprestimos;
+    }
+
     public String adicionarEmprestimo(Pessoa pessoa, Item item, LocalDate date) {
         if (pessoa == null || item == null || date==null) {
             return "Nenhum do parâmetros pode ser nulo!";

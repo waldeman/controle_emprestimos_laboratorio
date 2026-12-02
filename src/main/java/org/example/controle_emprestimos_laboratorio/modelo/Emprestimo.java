@@ -8,13 +8,13 @@ public class Emprestimo {
     private LocalDate inicioDoEmprestimo;
 
     public Emprestimo(Pessoa pessoa, Item item) {
-        this.pessoa = pessoa;
-        this.item = item;
+        this(pessoa, item, LocalDate.now());
 
     }
 
     public Emprestimo (Pessoa pessoa, Item item,  LocalDate inicioDoEmprestimo) {
-        this(pessoa, item);
+        this.pessoa = pessoa;
+        this.item = item;
        this.inicioDoEmprestimo = inicioDoEmprestimo;
     }
 
