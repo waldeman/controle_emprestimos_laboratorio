@@ -17,12 +17,12 @@
             </HBox>
             <Label text="Acervo" />
             <ScrollPane fx:id="scrollPaneItens" maxHeight="600.0" prefHeight="400.0" prefWidth="600.0" />
-            <Label text="Label" />
-            <ScrollPane maxHeight="400.0" prefHeight="400.0" prefWidth="600.0" />
+            <Label text="Emprestimos Em Aberto" />
+            <ScrollPane fx:id="scrollPaneEmprestimos" maxHeight="400.0" prefHeight="400.0" prefWidth="600.0" />
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
                <children>
                   <Button mnemonicParsing="false" text="Cadastrar Item" />
-                  <Button mnemonicParsing="false" text="Novo Emprestimo" onAction="#novoEmprestimo"/>
+                  <Button mnemonicParsing="false" onAction="#novoEmprestimo" text="Novo Emprestimo" />
                   <Button mnemonicParsing="false" text="Registrar Devolução" />
                   <Button mnemonicParsing="false" text="Exportar Relatório" />
                </children>

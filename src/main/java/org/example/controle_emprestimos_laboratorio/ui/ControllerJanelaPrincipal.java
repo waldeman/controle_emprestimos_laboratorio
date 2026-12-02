@@ -16,6 +16,8 @@ public class ControllerJanelaPrincipal {
     private InicializarEmprestimos inicializarEmprestimos;
     @FXML
     ScrollPane scrollPaneItens;
+    @FXML
+    ScrollPane scrollPaneEmprestimos;
 
     public ControllerJanelaPrincipal() {
         this.inicializarPessoas = new InicializarPessoas();
@@ -33,6 +35,9 @@ public class ControllerJanelaPrincipal {
     @FXML
     public void initialize() {
         AdicionaItemNoScrollPane adicionaItemNoScrollPane = new AdicionaItemNoScrollPane(listarItens, scrollPaneItens);
+        AdicionarEmprestimoNoScrollPane adicionarEmprestimoNoScrollPane = new AdicionarEmprestimoNoScrollPane(scrollPaneEmprestimos, gerenciaEmprestimo.getEmprestimos());
+        adicionaItemNoScrollPane.adicionarItens();
+        adicionarEmprestimoNoScrollPane.adicionarEmprestimo();
     }
     @FXML
     public void novoEmprestimo(ActionEvent event){

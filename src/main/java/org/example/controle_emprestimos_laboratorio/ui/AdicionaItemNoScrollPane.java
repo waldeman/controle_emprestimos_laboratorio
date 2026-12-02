@@ -17,10 +17,9 @@ public class AdicionaItemNoScrollPane {
 
         this.listaItens = listaItens;
         this.scrollPane = scrollPane;
-        adicionarItens();
     }
     public void adicionarItens(){
-        VBox vBoxConteudo = new VBox();
+        VBox vBoxConteudo = new VBox(10);
         for (Item item : listaItens.getItens()){
             vBoxConteudo.getChildren().add(new Label(item.toString()));
         }
