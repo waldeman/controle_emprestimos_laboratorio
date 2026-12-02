@@ -17,4 +17,9 @@ public class Notebook extends Item {
         }
         return valorTotal;
     }
+    @Override
+    public String toString() {
+        return "[" + this.getIdItem() + "] - Notebook | " + this.getPatrimonio() + " | " + this.getDescricao();
+    }
+
 }

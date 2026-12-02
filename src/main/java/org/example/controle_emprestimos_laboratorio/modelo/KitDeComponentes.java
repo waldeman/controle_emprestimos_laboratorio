@@ -12,4 +12,9 @@ public class KitDeComponentes extends Item {
     public double calcularMulta(LocalDate diaEmprestado) {
         return 0;
     }
+    @Override
+    public String toString() {
+        return "[" + this.getIdItem() + "] - Kit de componentes | " + this.getPatrimonio() + " | " + this.getDescricao();
+    }
 }
+

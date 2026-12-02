@@ -21,4 +21,8 @@ public class Projetor extends Item {
 
         return valorTotal;
     }
+    @Override
+    public String toString() {
+        return "[" + this.getIdItem() + "] - Projetor | " + this.getPatrimonio() + " | " + this.getDescricao();
+    }
 }

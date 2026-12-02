@@ -38,4 +38,8 @@ public class ListarItens {
         }
         throw new IllegalArgumentException("Id não encontrado.");
     }
+
+    public List<Item> getItens() {
+        return itens;
+    }
 }
