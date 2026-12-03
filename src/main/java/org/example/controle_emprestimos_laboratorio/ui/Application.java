@@ -14,6 +14,7 @@ public class Application extends javafx.application.Application {
         stage.setTitle("Controle de Empréstimos");
         stage.setMaximized(true);
         stage.setResizable(false);
+        scene.getStylesheets().add(getClass().getResource("/org/example/controle_emprestimos_laboratorio/estilo.css").toExternalForm());
         stage.setScene(scene);
         stage.show();
     }

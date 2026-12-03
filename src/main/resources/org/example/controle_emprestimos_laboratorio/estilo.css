@@ -1,0 +1,21 @@
+.botoes {
+    -fx-background-color: radial-gradiente(center 50% 50%, radius 110%, #1c1cbf, #00004e);
+    -fx-background-radius: 25px;
+    -fx-text-fill: white;
+    -fx-font-weight: 680;
+    -fx-border-size: 2px;
+    -fx-border-color: #000000;
+    -fx-border-radius: 25px;
+    -fx-padding: 6px 10px;
+    -fx-margin: 10px;
+
+}
+
+.fundos {
+    -fx-background-color: linear-gradiente(#000000, #171dd4);
+}
+
+.label {
+    -fx-texti-fill: #ffffff;
+    -fx-padding: 8px 20px;
+}

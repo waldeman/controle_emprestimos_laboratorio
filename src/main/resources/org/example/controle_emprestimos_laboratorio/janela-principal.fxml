@@ -1,31 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<VBox alignment="CENTER" maxWidth="1.7976931348623157E308" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controle_emprestimos_laboratorio.ui.ControllerJanelaPrincipal">
+<VBox alignment="CENTER" maxWidth="1.7976931348623157E308" styleClass="fundos" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controle_emprestimos_laboratorio.ui.ControllerJanelaPrincipal">
    <children>
-      <VBox maxHeight="800.0" maxWidth="800.0" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="600.0" spacing="20.0">
+      <VBox maxHeight="800.0" maxWidth="800.0" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="600.0" spacing="20.0" styleClass="fundos" stylesheets="@estilo.css">
          <children>
             <HBox alignment="CENTER">
                <children>
-                  <Label text="Controle de Empréstimos" />
+                  <Label stylesheets="@estilo.css" text="Controle de Empréstimos" textFill="WHITE">
+                     <font>
+                        <Font name="System Bold" size="20.0" />
+                     </font></Label>
                </children>
             </HBox>
-            <Label text="Acervo" />
+            <Label stylesheets="@estilo.css" text="Acervo" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="15.0" />
+               </font></Label>
             <ScrollPane fx:id="scrollPaneItens" maxHeight="600.0" prefHeight="400.0" prefWidth="600.0" />
-            <Label text="Emprestimos Em Aberto" />
+            <Label stylesheets="@estilo.css" text="Emprestimos Em Aberto" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="15.0" />
+               </font></Label>
             <ScrollPane fx:id="scrollPaneEmprestimos" maxHeight="400.0" prefHeight="400.0" prefWidth="600.0" />
-            <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+            <HBox alignment="BOTTOM_CENTER" prefHeight="100.0" prefWidth="200.0" spacing="8.0" stylesheets="@estilo.css">
                <children>
-                  <Button mnemonicParsing="false" text="Cadastrar Item" onAction="#cadastrarItem" />
-                  <Button mnemonicParsing="false" onAction="#novoEmprestimo" text="Novo Emprestimo" />
-                  <Button mnemonicParsing="false" text="Registrar Devolução" onAction="#registraDevolucao" />
-                  <Button mnemonicParsing="false" text="Exportar Relatório" />
+                  <Button mnemonicParsing="false" onAction="#cadastrarItem" styleClass="botoes" text="Cadastrar Item" />
+                  <Button mnemonicParsing="false" onAction="#novoEmprestimo" styleClass="botoes" stylesheets="@estilo.css" text="Novo Emprestimo" />
+                  <Button mnemonicParsing="false" onAction="#registraDevolucao" styleClass="botoes" stylesheets="@estilo.css" text="Registrar Devolução" />
+                  <Button mnemonicParsing="false" styleClass="botoes" stylesheets="@estilo.css" text="Exportar Relatório" />
                </children>
+               <padding>
+                  <Insets bottom="15.0" />
+               </padding>
             </HBox>
          </children>
       </VBox>
