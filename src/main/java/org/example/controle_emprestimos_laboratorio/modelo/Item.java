@@ -34,4 +34,7 @@ public abstract class Item implements Multavel {
 
     public int getIdItem() { return idItem; }
 
+    public static void setIdItemAtual(int idItemAtual) {
+        Item.idItemAtual = idItemAtual;
+    }
 }

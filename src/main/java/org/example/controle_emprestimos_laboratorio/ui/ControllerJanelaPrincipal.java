@@ -6,11 +6,12 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.ScrollPane;
 import javafx.stage.Stage;
+import org.example.controle_emprestimos_laboratorio.modelo.Item;
 import org.example.controle_emprestimos_laboratorio.servico.*;
 
 import java.io.IOException;
 
-public class Controller {
+public class ControllerJanelaPrincipal {
     private ListarItens listarItens;
     private ListarPessoas listarPessoas;
     private GerenciaEmprestimo gerenciaEmprestimo;
@@ -23,7 +24,7 @@ public class Controller {
     @FXML
     ScrollPane scrollPaneEmprestimos;
 
-    public Controller() {
+    public ControllerJanelaPrincipal() {
         this.inicializarPessoas = new InicializarPessoas();
         this.inicialiazarItens = new InicialiazarItens();
         this.inicializarEmprestimos = new InicializarEmprestimos();
@@ -38,10 +39,21 @@ public class Controller {
 
     @FXML
     public void initialize() {
-        AdicionaItemNoScrollPane adicionaItemNoScrollPane = new AdicionaItemNoScrollPane(listarItens, scrollPaneItens);
+        atualizarScrollPane();
         AdicionarEmprestimoNoScrollPane adicionarEmprestimoNoScrollPane = new AdicionarEmprestimoNoScrollPane(scrollPaneEmprestimos, gerenciaEmprestimo.getEmprestimos());
-        adicionaItemNoScrollPane.adicionarItens();
         adicionarEmprestimoNoScrollPane.adicionarEmprestimo();
+    }
+    public void atualizarScrollPane(){
+        Item.setIdItemAtual(0);
+        try {
+            this.listarItens = new ListarItens(inicialiazarItens.inicializar());
+        } catch (IOException e) {
+            System.out.println("Erro ao inicializar");
+        }
+
+        AdicionaItemNoScrollPane adicionaItemNoScrollPane = new AdicionaItemNoScrollPane(listarItens, scrollPaneItens);
+        adicionaItemNoScrollPane.adicionarItens();
+
     }
     @FXML
     public void cadastrarItem(ActionEvent event) {
@@ -50,6 +62,8 @@ public class Controller {
         Scene scene = null;
         try {
             scene = new Scene(fxmlLoader.load(), 600, 400);
+            ControllerCadastrarItem controller = fxmlLoader.getController();
+            controller.setControllerPrincipal(this);
         } catch (IOException e) {
             System.out.println(e.getMessage());
         }
@@ -68,7 +82,6 @@ public class Controller {
         } catch (IOException e) {
             System.out.println(e.getMessage());
         }
-
         stage.setTitle("Realizar Emprestimo");
         stage.setResizable(false);
         stage.setScene(scene);
@@ -89,4 +102,5 @@ public class Controller {
         stage.setScene(scene);
         stage.show();
     }
+
 }

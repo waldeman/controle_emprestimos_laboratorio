@@ -3,36 +3,41 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-
-<VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" spacing="20.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" spacing="20.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controle_emprestimos_laboratorio.ui.ControllerCadastrarItem">
    <children>
       <Label text="Cadastrar Novo Item" />
       <HBox alignment="CENTER" prefHeight="50.0" prefWidth="600.0" spacing="10.0">
          <children>
             <Label text="Item:" />
-            <MenuButton mnemonicParsing="false" prefHeight="26.0" prefWidth="375.0" text="Selecione um Item" />
+            <MenuButton fx:id="menuButton" mnemonicParsing="false" prefHeight="26.0" prefWidth="375.0" text="Selecione um Item">
+               <items>
+                  <MenuItem mnemonicParsing="false" onAction="#selecionarTipo" text="Notebook" />
+                  <MenuItem mnemonicParsing="false" onAction="#selecionarTipo" text="Projetor" />
+                  <MenuItem mnemonicParsing="false" onAction="#selecionarTipo" text="kit de componentes" />
+               </items></MenuButton>
          </children>
       </HBox>
       <HBox alignment="CENTER" layoutX="10.0" layoutY="204.0" prefHeight="50.0" prefWidth="600.0" spacing="10.0">
          <children>
             <Label text="Patrimônio" />
-            <TextField prefHeight="26.0" prefWidth="372.0" promptText="PATH-2001" />
+            <TextField fx:id="textoPatrimonio" prefHeight="26.0" prefWidth="372.0" promptText="PATH-2001" />
          </children>
       </HBox>
       <HBox alignment="CENTER" layoutX="10.0" layoutY="239.0" prefHeight="50.0" prefWidth="600.0" spacing="10.0">
          <children>
             <Label text="Descrição:" />
-            <TextField prefHeight="26.0" prefWidth="372.0" promptText="Nome e Modelo" />
+            <TextField fx:id="textoDescricao" prefHeight="26.0" prefWidth="372.0" promptText="Nome e Modelo" />
          </children>
       </HBox>
       <HBox alignment="CENTER" prefHeight="50.0" prefWidth="600.0" spacing="20.0">
          <children>
-            <Button mnemonicParsing="false" text="Confirmar" />
-            <Button mnemonicParsing="false" text="Cancelar" />
+            <Button mnemonicParsing="false" onAction="#confirmar" text="Confirmar" />
+            <Button mnemonicParsing="false" onAction="#cancelar" text="Cancelar" />
          </children>
       </HBox>
    </children>
