@@ -27,4 +27,8 @@ public class ListarPessoas {
         }
         throw new IllegalArgumentException("Id não encontrado");
     }
+
+    public List<Pessoa> getPessoas() {
+        return pessoas;
+    }
 }

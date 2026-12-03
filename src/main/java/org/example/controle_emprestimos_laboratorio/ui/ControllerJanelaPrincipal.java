@@ -79,6 +79,11 @@ public class ControllerJanelaPrincipal {
         Scene scene = null;
         try {
             scene = new Scene(fxmlLoader.load(), 600, 400);
+            ControllerRealizarEmprestimo controllerRealizarEmprestimo = fxmlLoader.getController();
+            controllerRealizarEmprestimo.setAtributos(gerenciaEmprestimo, listarPessoas, listarItens);
+            controllerRealizarEmprestimo.setControllerPrincipal(this);
+            controllerRealizarEmprestimo.inicializarMenuPessoa();
+            controllerRealizarEmprestimo.inicializarMenuItens();
         } catch (IOException e) {
             System.out.println(e.getMessage());
         }
@@ -103,4 +108,7 @@ public class ControllerJanelaPrincipal {
         stage.show();
     }
 
+    public void setGerenciaEmprestimo(GerenciaEmprestimo gerenciaEmprestimo) {
+        this.gerenciaEmprestimo = gerenciaEmprestimo;
+    }
 }

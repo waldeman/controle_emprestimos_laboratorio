@@ -7,13 +7,13 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" spacing="20.0" xmlns="http://javafx.com/javafx/26" fx:controller="org.example.controle_emprestimos_laboratorio.ui.ControllerRealizarEmprestimo" xmlns:fx="http://javafx.com/fxml/1">
+<VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" spacing="20.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controle_emprestimos_laboratorio.ui.ControllerRealizarEmprestimo">
    <children>
       <Label text="Realizar Empréstimo" />
       <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="20.0">
          <children>
             <Label text="Pessoa:" />
-            <MenuButton mnemonicParsing="false" prefHeight="26.0" prefWidth="352.0" text="Selecione uma Pessoa" />
+            <MenuButton fx:id="menuPessoas" mnemonicParsing="false" prefHeight="26.0" prefWidth="352.0" text="Selecione uma Pessoa" />
          </children>
          <padding>
             <Insets left="15.0" />
@@ -22,7 +22,7 @@
       <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="20.0">
          <children>
             <Label text="Item:" />
-            <MenuButton mnemonicParsing="false" prefHeight="26.0" prefWidth="356.0" text="Selecione um Item" />
+            <MenuButton fx:id="menuItens" mnemonicParsing="false" prefHeight="26.0" prefWidth="356.0" text="Selecione um Item" />
          </children>
          <padding>
             <Insets left="15.0" />
@@ -31,7 +31,7 @@
       <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="20.0">
          <children>
             <Button mnemonicParsing="false" text="Confirmar" />
-            <Button mnemonicParsing="false" text="Cancelar" onAction="#cancelar"/>
+            <Button mnemonicParsing="false" onAction="#cancelar" text="Cancelar" />
          </children>
       </HBox>
    </children>
