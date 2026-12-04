@@ -11,7 +11,7 @@ public class Application extends javafx.application.Application {
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(Application.class.getResource("/org/example/controle_emprestimos_laboratorio/janela-principal.fxml"));
         Scene scene = new Scene(fxmlLoader.load());
-        ControllerJanelaPrincipal janelaPrincipal = fxmlLoader.load();
+        ControllerJanelaPrincipal janelaPrincipal = fxmlLoader.getController();
         stage.setTitle("Controle de Empréstimos");
         stage.setMaximized(true);
         stage.setResizable(false);

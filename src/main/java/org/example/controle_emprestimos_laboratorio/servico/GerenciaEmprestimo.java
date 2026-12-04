@@ -40,7 +40,7 @@ public class GerenciaEmprestimo {
     public String registrarDevolucao(Item item) {
 
         for (Emprestimo emprestimo: emprestimos) {
-            if (emprestimo.getItem().equals(item)) {
+            if (emprestimo.getItem().getIdItem() == item.getIdItem()) {
                 double valorMulta = calcularMulta(emprestimo);
                 emprestimos.remove(emprestimo);
                 return "Empréstimo removido com sucesso | Valor multa: " + valorMulta;

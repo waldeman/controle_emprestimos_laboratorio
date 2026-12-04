@@ -18,7 +18,7 @@ public class Salvar {
     public static void salvarEmprestimo(List<List<String>> matriz, String caminho) throws IOException {
         try (BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(caminho))) {
             for (List<String> linha : matriz) {
-                bufferedWriter.write(matriz.get(0) + ";" + matriz.get(1) + ";" + matriz.get(2) + ";" + matriz.get(3) + ";" + matriz.get(4) + ";" + matriz.get(5));
+                bufferedWriter.write(linha.get(0) + ";" + linha.get(1) + ";" + linha.get(2) + ";" + linha.get(3) + ";" + linha.get(4) + ";" + linha.get(5));
                 bufferedWriter.newLine();
             }
 
