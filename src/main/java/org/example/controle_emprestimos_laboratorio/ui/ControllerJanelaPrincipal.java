@@ -4,6 +4,8 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.stage.Stage;
 import org.example.controle_emprestimos_laboratorio.modelo.Item;
@@ -23,6 +25,8 @@ public class ControllerJanelaPrincipal {
     ScrollPane scrollPaneItens;
     @FXML
     ScrollPane scrollPaneEmprestimos;
+    @FXML
+    private Label labelMultaTotal;
 
     public ControllerJanelaPrincipal() {
         this.inicializarPessoas = new InicializarPessoas();
@@ -41,6 +45,7 @@ public class ControllerJanelaPrincipal {
     public void initialize() {
         atualizarScrollPaneItens();
         atualizarScrollPaneEmprestimos();
+        labelMultaTotal.setText(String.valueOf(gerenciaEmprestimo.calcularValorMultaTotal()));
     }
     public void atualizarScrollPaneItens(){
         Item.setIdItemAtual(0);
@@ -96,11 +101,25 @@ public class ControllerJanelaPrincipal {
     }
     @FXML
     public void registraDevolucao(ActionEvent event) {
+        if (gerenciaEmprestimo.getEmprestimos().isEmpty()){
+            Alert alerta = new Alert(Alert.AlertType.INFORMATION);
+            alerta.setTitle("Sem empréstimos");
+            alerta.setHeaderText(null);
+            alerta.setContentText("Nenhum empréstimo em aberto!");
+            alerta.showAndWait();
+            return;
+        }
         stage = new Stage();
         FXMLLoader fxmlLoader = new FXMLLoader(Application.class.getResource("/org/example/controle_emprestimos_laboratorio/registrar-devolucao.fxml"));
         Scene scene = null;
         try {
             scene = new Scene(fxmlLoader.load(), 600, 400);
+            ControllerRegistrarDevolucao controllerRegistrarDevolucao = fxmlLoader.getController();
+            controllerRegistrarDevolucao.setControllerPrincipal(this);
+            controllerRegistrarDevolucao.setGerenciaEmprestimo(gerenciaEmprestimo);
+            controllerRegistrarDevolucao.setListarItens(listarItens);
+            controllerRegistrarDevolucao.inicializarEmprestimos();
+
         } catch (IOException e) {
             System.out.println(e.getMessage());
         }
