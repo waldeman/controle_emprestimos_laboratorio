@@ -57,7 +57,7 @@ public class ControllerCadastrarItem {
         }
         try {
             CadastrarItem.cadastrarItemNoArquivo(item);
-            controllerJanelaPrincipal.atualizarScrollPane();
+            controllerJanelaPrincipal.atualizarScrollPaneItens();
 
         } catch (IOException e) {
             Alert alerta = new Alert(Alert.AlertType.ERROR);
