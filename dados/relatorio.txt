@@ -9,6 +9,8 @@
 [8] - Kit de componentes | PAT-3002 | Kit ESP32 com display OLED
 [9] - Projetor | Path-4002 | Ele gosta 2.0
 [10] - Projetor | PATH-5555 | Esmaltec turbo
+[11] - Notebook | PATH-7777 | Capacete
+[12] - Kit de componentes | hvgfxxf | asfgcvhb
 ------------- Pessoas -------------
 [1] - Ana Beatriz Souza | 202615029001
 [2] - Carlos Eduardo Lima | 202615029002
@@ -19,5 +21,4 @@
 [7] - Camila Figueiredo Prado | 202615029007
 [8] - Thiago Moreira Antunes | 202615029008
 ------------- Empréstimos -------------
-[3] - Mariana Alves Rocha | 202615029003 - [3] - Notebook | PAT-1003 | Acer Aspire 5 - 2026-12-11
-[6] - Rafael Nunes Barbosa | 202615029006 - [4] - Notebook | PAT-1004 | Dell Vostro 3520 - 2026-12-11
+[3] - Mariana Alves Rocha | 202615029003 - [11] - Notebook | PATH-7777 | Capacete - 2026-12-11

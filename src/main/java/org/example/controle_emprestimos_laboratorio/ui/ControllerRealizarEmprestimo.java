@@ -78,8 +78,12 @@ public class ControllerRealizarEmprestimo {
             alert.showAndWait();
             return;
         }
-        int idPessoa = Integer.parseInt(String.valueOf(pessoa.charAt(1)));
-        int idItem = Integer.parseInt(String.valueOf(item.charAt(1)));
+        int indicePessoaInicial = pessoa.indexOf("[");
+        int indicePessoaFinal = pessoa.indexOf("]");
+        int indiceItemInicial = item.indexOf("[");
+        int idiceItemFinal = item.indexOf("]");
+        int idPessoa = Integer.parseInt(pessoa.substring(indicePessoaInicial + 1, indicePessoaFinal));
+        int idItem = Integer.parseInt(item.substring(indiceItemInicial + 1, idiceItemFinal));
         this.gerenciaEmprestimo.adicionarEmprestimo(listarPessoas.buscarPessoa(idPessoa), listarItens.bucarItem(idItem));
         controllerPrincipal.setGerenciaEmprestimo(this.gerenciaEmprestimo);
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
