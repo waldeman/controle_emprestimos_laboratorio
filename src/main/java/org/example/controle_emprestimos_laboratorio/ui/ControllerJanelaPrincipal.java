@@ -9,6 +9,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.stage.Stage;
 import org.example.controle_emprestimos_laboratorio.modelo.Item;
+import org.example.controle_emprestimos_laboratorio.persistencia.GerarRelatorio;
 import org.example.controle_emprestimos_laboratorio.servico.*;
 
 import java.io.IOException;
@@ -129,7 +130,36 @@ public class ControllerJanelaPrincipal {
         stage.show();
     }
 
+    @FXML
+    public void gerarRelatorio(ActionEvent evento) {
+        try {
+            RealizarRelatorio.fazRelatorio(listarItens, listarPessoas, gerenciaEmprestimo);
+            Alert alerta = new Alert(Alert.AlertType.INFORMATION);
+            alerta.setTitle("SUCESSO!");
+            alerta.setHeaderText(null);
+            alerta.setContentText("Relatório gerado com sucesso!");
+            alerta.showAndWait();
+
+        } catch (IOException e) {
+            Alert alerta = new Alert(Alert.AlertType.ERROR);
+            alerta.setTitle("ERRO!");
+            alerta.setHeaderText(null);
+            alerta.setContentText("Não foi possível gerar relatório.");
+            alerta.showAndWait();
+        }
+    }
+
     public void setGerenciaEmprestimo(GerenciaEmprestimo gerenciaEmprestimo) {
         this.gerenciaEmprestimo = gerenciaEmprestimo;
     }
 }
+
+
+
+
+
+
+
+
+
+
