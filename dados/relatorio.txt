@@ -1,0 +1,23 @@
+------------- Acervo -------------
+[1] - Notebook | PAT-1001 | Dell Latitude 5440
+[2] - Notebook | PAT-1002 | Lenovo ThinkPad E14
+[3] - Notebook | PAT-1003 | Acer Aspire 5
+[4] - Notebook | PAT-1004 | Dell Vostro 3520
+[5] - Projetor | PAT-2001 | Epson PowerLite S41
+[6] - Projetor | PAT-2002 | BenQ MS550
+[7] - Kit de componentes | PAT-3001 | Kit Arduino Uno com sensores
+[8] - Kit de componentes | PAT-3002 | Kit ESP32 com display OLED
+[9] - Projetor | Path-4002 | Ele gosta 2.0
+[10] - Projetor | PATH-5555 | Esmaltec turbo
+------------- Pessoas -------------
+[1] - Ana Beatriz Souza | 202615029001
+[2] - Carlos Eduardo Lima | 202615029002
+[3] - Mariana Alves Rocha | 202615029003
+[4] - Pedro Henrique Dias | 202615029004
+[5] - Juliana Martins Costa | 202615029005
+[6] - Rafael Nunes Barbosa | 202615029006
+[7] - Camila Figueiredo Prado | 202615029007
+[8] - Thiago Moreira Antunes | 202615029008
+------------- Empréstimos -------------
+[3] - Mariana Alves Rocha | 202615029003 - [3] - Notebook | PAT-1003 | Acer Aspire 5 - 2026-12-11
+[6] - Rafael Nunes Barbosa | 202615029006 - [4] - Notebook | PAT-1004 | Dell Vostro 3520 - 2026-12-11
