@@ -39,21 +39,23 @@ public class ControllerJanelaPrincipal {
 
     @FXML
     public void initialize() {
-        atualizarScrollPane();
-        AdicionarEmprestimoNoScrollPane adicionarEmprestimoNoScrollPane = new AdicionarEmprestimoNoScrollPane(scrollPaneEmprestimos, gerenciaEmprestimo.getEmprestimos());
-        adicionarEmprestimoNoScrollPane.adicionarEmprestimo();
+        atualizarScrollPaneItens();
+        atualizarScrollPaneEmprestimos();
     }
-    public void atualizarScrollPane(){
+    public void atualizarScrollPaneItens(){
         Item.setIdItemAtual(0);
         try {
             this.listarItens = new ListarItens(inicialiazarItens.inicializar());
         } catch (IOException e) {
             System.out.println("Erro ao inicializar");
         }
-
         AdicionaItemNoScrollPane adicionaItemNoScrollPane = new AdicionaItemNoScrollPane(listarItens, scrollPaneItens);
         adicionaItemNoScrollPane.adicionarItens();
+    }
+    public void atualizarScrollPaneEmprestimos(){
 
+        AdicionarEmprestimoNoScrollPane adicionarEmprestimoNoScrollPane = new AdicionarEmprestimoNoScrollPane(scrollPaneEmprestimos, gerenciaEmprestimo.getEmprestimos());
+        adicionarEmprestimoNoScrollPane.adicionarEmprestimo();
     }
     @FXML
     public void cadastrarItem(ActionEvent event) {

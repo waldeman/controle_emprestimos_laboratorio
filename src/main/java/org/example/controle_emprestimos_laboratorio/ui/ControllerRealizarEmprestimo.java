@@ -3,6 +3,7 @@ package org.example.controle_emprestimos_laboratorio.ui;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
+import javafx.scene.control.Alert;
 import javafx.scene.control.MenuButton;
 import javafx.scene.control.MenuItem;
 import javafx.stage.Stage;
@@ -14,6 +15,8 @@ import org.example.controle_emprestimos_laboratorio.servico.ListarItens;
 import org.example.controle_emprestimos_laboratorio.servico.ListarPessoas;
 
 public class ControllerRealizarEmprestimo {
+    private String pessoa;
+    private String item;
     private GerenciaEmprestimo gerenciaEmprestimo;
     private ListarPessoas listarPessoas;
     private ListarItens listarItens;
@@ -32,6 +35,7 @@ public class ControllerRealizarEmprestimo {
         MenuItem menuItem;
         for (Pessoa pessoa : listarPessoas.getPessoas()){
             menuItem = new MenuItem(pessoa.toString());
+            menuItem.setOnAction(this::selecionarPessoa);
             menuPessoas.getItems().add(menuItem);
         }
     }
@@ -40,17 +44,52 @@ public class ControllerRealizarEmprestimo {
         for (Item item: listarItens.getItens()){
             if (gerenciaEmprestimo.getEmprestimos().isEmpty()){
                 menuItem = new MenuItem(item.toString());
+                menuItem.setOnAction(this::selecionarItens);
                 menuItens.getItems().add(menuItem);
                 continue;
             }
             for (Emprestimo emprestimo : gerenciaEmprestimo.getEmprestimos()){
                 if (item.getIdItem() != emprestimo.getItem().getIdItem()){
                     menuItem = new MenuItem(item.toString());
+                    menuItem.setOnAction(this::selecionarItens);
                     menuItens.getItems().add(menuItem);
                 }
             }
 
         }
+    }
+    public void selecionarPessoa(ActionEvent actionEvent) {
+        MenuItem menuItem = (MenuItem) actionEvent.getSource();
+        pessoa = menuItem.getText();
+        this.menuPessoas.setText(pessoa);
+    }
+    public void selecionarItens(ActionEvent actionEvent) {
+        MenuItem menuItem = (MenuItem) actionEvent.getSource();
+        item = menuItem.getText();
+        this.menuItens.setText(item);
+    }
+    @FXML
+    public void confirmar(ActionEvent actionEvent) {
+        if (pessoa == null || item == null){
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Erro!");
+            alert.setHeaderText(null);
+            alert.setContentText("Por favor, preencha todos os campos!");
+            alert.showAndWait();
+            return;
+        }
+        int idPessoa = Integer.parseInt(String.valueOf(pessoa.charAt(1)));
+        int idItem = Integer.parseInt(String.valueOf(item.charAt(1)));
+        this.gerenciaEmprestimo.adicionarEmprestimo(listarPessoas.buscarPessoa(idPessoa), listarItens.bucarItem(idItem));
+        controllerPrincipal.setGerenciaEmprestimo(this.gerenciaEmprestimo);
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Empréstimo");
+        alert.setHeaderText(null);
+        alert.setContentText("Empréstimo relizado com sucesso!");
+        alert.showAndWait();
+        controllerPrincipal.atualizarScrollPaneEmprestimos();
+        Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
+        stage.close();
     }
     @FXML
     public void cancelar(ActionEvent event) {

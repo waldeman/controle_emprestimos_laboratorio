@@ -30,7 +30,7 @@
       </HBox>
       <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="20.0">
          <children>
-            <Button mnemonicParsing="false" styleClass="botoes" stylesheets="@estilo.css" text="Confirmar" />
+            <Button mnemonicParsing="false" styleClass="botoes" stylesheets="@estilo.css" text="Confirmar" onAction="#confirmar" />
             <Button mnemonicParsing="false" onAction="#cancelar" styleClass="botoes" stylesheets="@estilo.css" text="Cancelar" />
          </children>
       </HBox>
