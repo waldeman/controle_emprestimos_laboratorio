@@ -10,9 +10,8 @@ import java.util.List;
 public class SalvarEmprestimo {
     public static void salvar(GerenciaEmprestimo gerenciaEmprestimo) throws IOException {
         List<List<String>> matriz = new ArrayList<>();
-        List<String> linha = new ArrayList<>();
-
         for (Emprestimo emprestimo:gerenciaEmprestimo.getEmprestimos()) {
+            List<String> linha = new ArrayList<>();
             Pessoa pessoa = emprestimo.getPessoa();
             Item item =emprestimo.getItem();
             linha.add(pessoa.getMatricula());
@@ -28,7 +27,6 @@ public class SalvarEmprestimo {
             linha.add(item.getDescricao());
             linha.add(emprestimo.getInicioDoEmprestimo().toString());
             matriz.add(linha);
-            linha.clear();
         }
         Salvar.salvarEmprestimo(matriz, "dados/emprestimos.csv");
     }

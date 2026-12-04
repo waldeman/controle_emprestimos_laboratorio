@@ -10,7 +10,6 @@
 [9] - Projetor | Path-4002 | Ele gosta 2.0
 [10] - Projetor | PATH-5555 | Esmaltec turbo
 [11] - Notebook | PATH-7777 | Capacete
-[12] - Kit de componentes | hvgfxxf | asfgcvhb
 ------------- Pessoas -------------
 [1] - Ana Beatriz Souza | 202615029001
 [2] - Carlos Eduardo Lima | 202615029002
@@ -21,4 +20,4 @@
 [7] - Camila Figueiredo Prado | 202615029007
 [8] - Thiago Moreira Antunes | 202615029008
 ------------- Empréstimos -------------
-[3] - Mariana Alves Rocha | 202615029003 - [11] - Notebook | PATH-7777 | Capacete - 2026-12-11
+[5] - Juliana Martins Costa | 202615029005 - [6] - Projetor | PAT-2002 | BenQ MS550 - 2026-11-06

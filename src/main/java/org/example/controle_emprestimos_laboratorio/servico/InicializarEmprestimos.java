@@ -9,25 +9,27 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class InicializarEmprestimos {
-    public List<Emprestimo> inicializar() throws IOException {
+    public List<Emprestimo> inicializar(ListarItens listarItens, ListarPessoas listarPessoas) throws IOException {
         List<Emprestimo> emprestimos = new ArrayList<>();
         List<List<String>> matriz = LerArquivos.transformarArquivoEmMatriz("dados/emprestimos.csv");
-        if(matriz.isEmpty()){
+        if (matriz.isEmpty()) {
             return emprestimos;
         }
-        for (List<String> linha:matriz) {
-            Pessoa pessoa = new Pessoa(linha.get(0), linha.get(1));
-            Item item;
+        for (List<String> linha : matriz) {
+            Pessoa pessoa = null;
+            for (Pessoa pessoa1 : listarPessoas.getPessoas()) {
+                if (pessoa1.getMatricula().equals(linha.getFirst())) {
+                    pessoa = pessoa1;
+                    break;
+                }
+            }
+            Item item = null;
 
-            if (linha.get(2).equals("Notebook")) {
-                Notebook notebook = new Notebook(linha.get(3),linha.get(4));
-                item = notebook;
-            } else if (linha.get(2).equals("Projetor")) {
-                Projetor projetor = new Projetor(linha.get(3),linha.get(4));
-                item = projetor;
-            } else {
-                KitDeComponentes kitDeComponentes = new KitDeComponentes(linha.get(3), linha.get(4));
-                item = kitDeComponentes;
+            for (Item item1 : listarItens.getItens()) {
+                if (item1.getPatrimonio().equals(linha.get(3))) {
+                    item = item1;
+                    break;
+                }
             }
 
             LocalDate dataLocal = LocalDate.parse(linha.get(5));

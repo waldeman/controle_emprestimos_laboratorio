@@ -36,7 +36,7 @@ public class ControllerJanelaPrincipal {
         try {
             this.listarItens = new ListarItens(inicialiazarItens.inicializar());
             this.listarPessoas = new ListarPessoas(inicializarPessoas.inicializar());
-            this.gerenciaEmprestimo = new GerenciaEmprestimo(inicializarEmprestimos.inicializar());
+            this.gerenciaEmprestimo = new GerenciaEmprestimo(inicializarEmprestimos.inicializar(listarItens, listarPessoas));
         } catch (IOException e) {
             System.out.println("Erro ao inicializar");
         }
