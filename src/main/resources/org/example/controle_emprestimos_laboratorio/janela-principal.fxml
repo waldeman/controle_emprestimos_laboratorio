@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.String?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
@@ -8,29 +9,46 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox alignment="CENTER" maxWidth="1.7976931348623157E308" styleClass="fundos" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controle_emprestimos_laboratorio.ui.ControllerJanelaPrincipal">
+<VBox alignment="CENTER" maxWidth="1.7976931348623157E308" styleClass="fundo" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controle_emprestimos_laboratorio.ui.ControllerJanelaPrincipal">
    <children>
-      <VBox maxHeight="800.0" maxWidth="800.0" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="600.0" spacing="20.0" styleClass="fundos" stylesheets="@estilo.css">
+      <VBox maxHeight="850.0" maxWidth="800.0" minHeight="-Infinity" minWidth="-Infinity" prefHeight="850.0" prefWidth="600.0" spacing="20.0" styleClass="fundo2" stylesheets="@estilo.css">
          <children>
-            <HBox alignment="CENTER">
+            <HBox alignment="CENTER" stylesheets="@estilo.css">
                <children>
                   <Label stylesheets="@estilo.css" text="Controle de Empréstimos" textFill="WHITE">
                      <font>
-                        <Font name="System Bold" size="20.0" />
-                     </font></Label>
+                        <Font name="System Bold" size="25.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets top="10.0" />
+                     </HBox.margin></Label>
                </children>
             </HBox>
             <Label stylesheets="@estilo.css" text="Acervo" textFill="WHITE">
                <font>
-                  <Font name="System Bold" size="15.0" />
-               </font></Label>
-            <ScrollPane fx:id="scrollPaneItens" maxHeight="600.0" prefHeight="400.0" prefWidth="600.0" />
+                  <Font name="System Bold" size="20.0" />
+               </font>
+               <VBox.margin>
+                  <Insets left="25.0" />
+               </VBox.margin></Label>
+            <ScrollPane fx:id="scrollPaneItens" maxHeight="600.0" prefHeight="400.0" prefWidth="600.0" stylesheets="@estilo.css">
+               <styleClass>
+                  <String fx:value="vbox-conteudo" />
+                  <String fx:value="scroll-acervo" />
+               </styleClass></ScrollPane>
             <Label stylesheets="@estilo.css" text="Emprestimos Em Aberto" textFill="WHITE">
                <font>
-                  <Font name="System Bold" size="15.0" />
-               </font></Label>
-            <ScrollPane fx:id="scrollPaneEmprestimos" maxHeight="400.0" prefHeight="400.0" prefWidth="600.0" />
-            <HBox alignment="BOTTOM_CENTER" prefHeight="100.0" prefWidth="200.0" spacing="8.0" stylesheets="@estilo.css">
+                  <Font name="System Bold" size="20.0" />
+               </font>
+               <VBox.margin>
+                  <Insets left="25.0" />
+               </VBox.margin></Label>
+            <ScrollPane fx:id="scrollPaneEmprestimos" maxHeight="400.0" prefHeight="400.0" prefWidth="600.0" stylesheets="@estilo.css">
+               <styleClass>
+                  <String fx:value="scroll-emprestimos" />
+                  <String fx:value="vbox-conteudo" />
+               </styleClass></ScrollPane>
+            <HBox alignment="BOTTOM_CENTER" prefHeight="100.0" prefWidth="200.0" spacing="15.0" styleClass="fundo2" stylesheets="@estilo.css">
                <children>
                   <Button mnemonicParsing="false" onAction="#cadastrarItem" styleClass="botoes" text="Cadastrar Item" />
                   <Button mnemonicParsing="false" onAction="#novoEmprestimo" styleClass="botoes" stylesheets="@estilo.css" text="Novo Emprestimo" />
@@ -38,7 +56,7 @@
                   <Button mnemonicParsing="false" styleClass="botoes" stylesheets="@estilo.css" text="Exportar Relatório" />
                </children>
                <padding>
-                  <Insets bottom="15.0" />
+                  <Insets bottom="20.0" top="10.0" />
                </padding>
             </HBox>
          </children>
