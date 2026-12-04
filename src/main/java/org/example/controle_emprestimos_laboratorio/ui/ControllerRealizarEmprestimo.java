@@ -82,7 +82,7 @@ public class ControllerRealizarEmprestimo {
         int idItem = Integer.parseInt(String.valueOf(item.charAt(1)));
         this.gerenciaEmprestimo.adicionarEmprestimo(listarPessoas.buscarPessoa(idPessoa), listarItens.bucarItem(idItem));
         controllerPrincipal.setGerenciaEmprestimo(this.gerenciaEmprestimo);
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Empréstimo");
         alert.setHeaderText(null);
         alert.setContentText("Empréstimo relizado com sucesso!");

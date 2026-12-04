@@ -66,7 +66,6 @@ public class GerenciaEmprestimo {
     public List<Emprestimo> getEmprestimos() {
         return emprestimos;
     }
-
     @Override
     public String toString() {
         String texto = "---------------- Emprestimos Em Aberto ---------------- \n";
