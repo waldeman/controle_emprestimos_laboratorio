@@ -149,6 +149,21 @@ public class ControllerJanelaPrincipal {
         }
     }
 
+    public void salvarEmprestimo() {
+        if (this.gerenciaEmprestimo.getEmprestimos().isEmpty()) {
+            return;
+        }
+        try {
+            SalvarEmprestimo.salvar(this.gerenciaEmprestimo);
+        } catch (IOException e) {
+            Alert alerta = new Alert(Alert.AlertType.ERROR);
+            alerta.setTitle("ERRO!");
+            alerta.setHeaderText(null);
+            alerta.setContentText("Erro ao salvar.");
+            alerta.showAndWait();
+        }
+    }
+
     public void setGerenciaEmprestimo(GerenciaEmprestimo gerenciaEmprestimo) {
         this.gerenciaEmprestimo = gerenciaEmprestimo;
     }
