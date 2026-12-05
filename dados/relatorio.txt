@@ -7,9 +7,9 @@
 [6] - Projetor | PAT-2002 | BenQ MS550
 [7] - Kit de componentes | PAT-3001 | Kit Arduino Uno com sensores
 [8] - Kit de componentes | PAT-3002 | Kit ESP32 com display OLED
-[9] - Projetor | Path-4002 | Ele gosta 2.0
-[10] - Projetor | PATH-5555 | Esmaltec turbo
-[11] - Notebook | PATH-7777 | Capacete
+[9] - Notebook | PATH-1111 | Notebook Asus vivobook go 15
+[10] - Projetor | PATH-1313 | Projetor Novo
+[11] - Kit de componentes | PATH-2563 | Caixa de Ferramentas
 ------------- Pessoas -------------
 [1] - Ana Beatriz Souza | 202615029001
 [2] - Carlos Eduardo Lima | 202615029002
@@ -20,4 +20,5 @@
 [7] - Camila Figueiredo Prado | 202615029007
 [8] - Thiago Moreira Antunes | 202615029008
 ------------- Empréstimos -------------
-[5] - Juliana Martins Costa | 202615029005 - [6] - Projetor | PAT-2002 | BenQ MS550 - 2026-11-06
+[2] - Carlos Eduardo Lima | 202615029002 - [8] - Kit de componentes | PAT-3002 | Kit ESP32 com display OLED - 2026-12-20
+[4] - Pedro Henrique Dias | 202615029004 - [6] - Projetor | PAT-2002 | BenQ MS550 - 2026-12-07

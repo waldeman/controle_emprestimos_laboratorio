@@ -168,6 +168,10 @@ public class ControllerJanelaPrincipal {
     public void setGerenciaEmprestimo(GerenciaEmprestimo gerenciaEmprestimo) {
         this.gerenciaEmprestimo = gerenciaEmprestimo;
     }
+
+    public void setLabelMultaTotal(String multaTotal) {
+        this.labelMultaTotal.setText(multaTotal);
+    }
 }
 
 

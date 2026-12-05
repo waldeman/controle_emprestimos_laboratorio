@@ -38,6 +38,7 @@ public class ControllerRegistrarDevolucao {
         alert.showAndWait();
         controllerPrincipal.setGerenciaEmprestimo(gerenciaEmprestimo);
         controllerPrincipal.atualizarScrollPaneEmprestimos();
+        controllerPrincipal.setLabelMultaTotal(String.valueOf(gerenciaEmprestimo.calcularValorMultaTotal()));
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         stage.close();
     }
