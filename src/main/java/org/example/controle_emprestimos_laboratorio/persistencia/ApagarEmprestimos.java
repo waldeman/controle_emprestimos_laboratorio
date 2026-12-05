@@ -6,7 +6,7 @@ import java.io.IOException;
 
 public class ApagarEmprestimos {
     public static void apagarEmprestimo(){
-        try (BufferedWriter br = new BufferedWriter(new FileWriter("dados/emprestimo.csv"))){
+        try (BufferedWriter br = new BufferedWriter(new FileWriter("dados/emprestimos.csv"))){
             br.write("");
 
         }catch (IOException e){

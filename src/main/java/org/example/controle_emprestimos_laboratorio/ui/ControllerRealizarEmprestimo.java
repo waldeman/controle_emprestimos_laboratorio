@@ -40,8 +40,10 @@ public class ControllerRealizarEmprestimo {
         }
     }
     public void inicializarMenuItens(){
+        menuItens.getItems().clear();
         MenuItem menuItem;
         for (Item item: listarItens.getItens()){
+            boolean emprestado = false;
             if (gerenciaEmprestimo.getEmprestimos().isEmpty()){
                 menuItem = new MenuItem(item.toString());
                 menuItem.setOnAction(this::selecionarItens);
@@ -49,13 +51,17 @@ public class ControllerRealizarEmprestimo {
                 continue;
             }
             for (Emprestimo emprestimo : gerenciaEmprestimo.getEmprestimos()){
-                if (item.getIdItem() != emprestimo.getItem().getIdItem()){
-                    menuItem = new MenuItem(item.toString());
-                    menuItem.setOnAction(this::selecionarItens);
-                    menuItens.getItems().add(menuItem);
+                if (item.getIdItem() == emprestimo.getItem().getIdItem()){
+                    emprestado = true;
+                    break;
+
                 }
             }
-
+            if (!emprestado){
+                menuItem = new MenuItem(item.toString());
+                menuItem.setOnAction(this::selecionarItens);
+                menuItens.getItems().add(menuItem);
+            }
         }
     }
     public void selecionarPessoa(ActionEvent actionEvent) {
