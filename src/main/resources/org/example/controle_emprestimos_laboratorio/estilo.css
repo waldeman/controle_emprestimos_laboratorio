@@ -10,7 +10,18 @@
     -fx-margin: 30px;
     -fx-cursor: hand;
 }
-
+.botoes:hover{
+    -fx-background-color: #25addd;
+    -fx-background-radius: 25px;
+    -fx-text-fill: white;
+    -fx-font-weight: 680;
+    -fx-border-size: 4px;
+    -fx-border-color: #ffffff;
+    -fx-border-radius: 25px;
+    -fx-padding: 6px 10px;
+    -fx-margin: 30px;
+    -fx-cursor: hand;
+}
 .fundo {
     -fx-background-color: linear-gradiente(#54d6ff, #c3f2fd);
 }
