@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox alignment="CENTER" maxWidth="1.7976931348623157E308" styleClass="fundo" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controle_emprestimos_laboratorio.ui.ControllerJanelaPrincipal">
+<VBox alignment="CENTER" maxWidth="1.7976931348623157E308" styleClass="fundo" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controle_emprestimos_laboratorio.ui.ControllerJanelaPrincipal">
    <children>
       <VBox maxHeight="850.0" maxWidth="800.0" minHeight="-Infinity" minWidth="-Infinity" prefHeight="850.0" prefWidth="600.0" spacing="20.0" styleClass="fundo2" stylesheets="@estilo.css">
          <children>
@@ -50,8 +50,14 @@
                </styleClass></ScrollPane>
             <HBox alignment="CENTER" spacing="5.0">
                <children>
-                  <Label text="Multa Total: R$" />
-                  <Label fx:id="labelMultaTotal" />
+                  <Label text="Multa Total: R$" textFill="WHITE">
+                     <font>
+                        <Font name="System Bold" size="15.0" />
+                     </font></Label>
+                  <Label fx:id="labelMultaTotal" textFill="WHITE">
+                     <font>
+                        <Font name="System Bold" size="15.0" />
+                     </font></Label>
                </children>
             </HBox>
             <HBox alignment="BOTTOM_CENTER" prefHeight="100.0" prefWidth="200.0" spacing="15.0" styleClass="fundo2" stylesheets="@estilo.css">
@@ -59,7 +65,7 @@
                   <Button mnemonicParsing="false" onAction="#cadastrarItem" styleClass="botoes" text="Cadastrar Item" />
                   <Button mnemonicParsing="false" onAction="#novoEmprestimo" styleClass="botoes" stylesheets="@estilo.css" text="Novo Emprestimo" />
                   <Button mnemonicParsing="false" onAction="#registraDevolucao" styleClass="botoes" stylesheets="@estilo.css" text="Registrar Devolução" />
-                  <Button mnemonicParsing="false" styleClass="botoes" stylesheets="@estilo.css" text="Exportar Relatório" onAction="#gerarRelatorio" />
+                  <Button mnemonicParsing="false" onAction="#gerarRelatorio" styleClass="botoes" stylesheets="@estilo.css" text="Exportar Relatório" />
                </children>
                <padding>
                   <Insets bottom="20.0" top="10.0" />

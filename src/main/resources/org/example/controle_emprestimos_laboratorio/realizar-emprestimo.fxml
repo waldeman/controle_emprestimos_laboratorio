@@ -6,13 +6,23 @@
 <?import javafx.scene.control.MenuButton?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
 <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" spacing="20.0" styleClass="fundo2" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controle_emprestimos_laboratorio.ui.ControllerRealizarEmprestimo">
    <children>
-      <Label text="Realizar Empréstimo" />
+      <Label text="Realizar Empréstimo" textFill="WHITE">
+         <font>
+            <Font name="System Bold" size="20.0" />
+         </font>
+         <VBox.margin>
+            <Insets top="14.0" />
+         </VBox.margin></Label>
       <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="20.0">
          <children>
-            <Label text="Pessoa:" />
+            <Label text="Pessoa:" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="15.0" />
+               </font></Label>
             <MenuButton fx:id="menuPessoas" mnemonicParsing="false" prefHeight="26.0" prefWidth="352.0" text="Selecione uma Pessoa" />
          </children>
          <padding>
@@ -21,8 +31,14 @@
       </HBox>
       <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="20.0">
          <children>
-            <Label text="Item:" />
-            <MenuButton fx:id="menuItens" mnemonicParsing="false" prefHeight="26.0" prefWidth="356.0" text="Selecione um Item" />
+            <Label text="Item:" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="15.0" />
+               </font></Label>
+            <MenuButton fx:id="menuItens" mnemonicParsing="false" prefHeight="26.0" prefWidth="356.0" text="Selecione um Item">
+               <HBox.margin>
+                  <Insets left="16.0" />
+               </HBox.margin></MenuButton>
          </children>
          <padding>
             <Insets left="15.0" />
@@ -30,7 +46,7 @@
       </HBox>
       <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="20.0">
          <children>
-            <Button mnemonicParsing="false" styleClass="botoes" stylesheets="@estilo.css" text="Confirmar" onAction="#confirmar" />
+            <Button mnemonicParsing="false" onAction="#confirmar" styleClass="botoes" stylesheets="@estilo.css" text="Confirmar" />
             <Button mnemonicParsing="false" onAction="#cancelar" styleClass="botoes" stylesheets="@estilo.css" text="Cancelar" />
          </children>
       </HBox>
