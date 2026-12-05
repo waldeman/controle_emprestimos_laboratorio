@@ -9,7 +9,6 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.stage.Stage;
 import org.example.controle_emprestimos_laboratorio.modelo.Item;
-import org.example.controle_emprestimos_laboratorio.persistencia.GerarRelatorio;
 import org.example.controle_emprestimos_laboratorio.servico.*;
 
 import java.io.IOException;
