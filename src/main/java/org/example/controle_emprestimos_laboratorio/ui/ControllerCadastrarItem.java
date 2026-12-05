@@ -58,6 +58,11 @@ public class ControllerCadastrarItem {
         try {
             CadastrarItem.cadastrarItemNoArquivo(item);
             controllerJanelaPrincipal.atualizarScrollPaneItens();
+            Alert alerta = new Alert(Alert.AlertType.INFORMATION);
+            alerta.setTitle("Sucesso!");
+            alerta.setHeaderText(null);
+            alerta.setContentText("Item cadastrado com sucesso!");
+            alerta.showAndWait();
 
         } catch (IOException e) {
             Alert alerta = new Alert(Alert.AlertType.ERROR);
